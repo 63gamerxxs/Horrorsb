@@ -54,9 +54,9 @@ if i != len(words):
     sys.exit(f"ERROR: word count mismatch (script {i} vs aligned {len(words)})")
 audio_end = words[-1]["end"]
 for k in range(len(beats)):
-    beats[k]["end"] = beats[k + 1]["start"] if k + 1 < len(beats) else audio_end + 0.8
+    beats[k]["end"] = beats[k + 1]["start"] if k + 1 < len(beats) else audio_end + 3.0
 beats[0]["start"] = 0.0
-duration = audio_end + 1.2
+duration = audio_end + 3.0  # ending card holds ~3 s after the last word
 if duration > 85:
     sys.exit(f"ERROR: narration is {duration:.1f}s; must be <= 85s. Trim the script in story.json.")
 json.dump({"duration": duration, "estimated": False, "beats": beats, "words": words},

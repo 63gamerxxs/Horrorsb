@@ -9,9 +9,9 @@
       "similarity_boost": 0.75,
       "style": 0.35,
       "use_speaker_boost": true,
-      "speed": 1.2
+      "speed": 1.1
     },
-    "pitch_lift": 1.25
+    "pitch_lift": 1.4
   },
   "est_starts": [
     0,
