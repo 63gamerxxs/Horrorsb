@@ -1,0 +1,28 @@
+{
+  "title": "The Free Admin Pass",
+  "voice": {
+    "name": "Mark - Eager and Bright Kid for Stories",
+    "voice_id": "Ke48uAiVVsH3M4p3eph9",
+    "model_id": "eleven_multilingual_v2",
+    "voice_settings": {"stability": 0.3, "similarity_boost": 0.75, "style": 0.35, "use_speaker_boost": true, "speed": 1.2},
+    "pitch_lift": 1.12
+  },
+  "est_starts": [0,5,9,14,17,24,27,35,38,44,50,57,63,71,75,82],
+  "beats": [
+    {"id": 1, "scene": "lobby_me", "narration": "Nobody believed me when I said there was a door in the lobby only I could see.", "sfx": [[0.0, "hum"]]},
+    {"id": 2, "scene": "door", "narration": "It showed up Monday, glowing, with a sign that said FREE ADMIN.", "sfx": [[0.2, "shimmer"]]},
+    {"id": 3, "scene": "friends_walk", "narration": "My friends walked right through it. Nothing.", "sfx": [[0.4, "steps"], [2.6, "blip"]]},
+    {"id": 4, "scene": "handle", "narration": "So obviously, I opened it.", "sfx": [[0.8, "creak"], [1.6, "whoosh"]]},
+    {"id": 5, "scene": "room", "narration": "Inside was a tiny room. One giant red button. And a sign: press once, everything stops.", "sfx": [[0.0, "hum"]]},
+    {"id": 6, "scene": "button", "narration": "I pressed it.", "sfx": [[0.5, "click"], [0.7, "thud"]]},
+    {"id": 7, "scene": "frozen", "narration": "The whole server froze. Cars mid-drive. Chat mid-sentence. Everybody stuck like statues.", "sfx": [[0.2, "tick"], [2.5, "tick"], [4.5, "tick"]]},
+    {"id": 8, "scene": "turn", "narration": "Then I heard footsteps behind me.", "sfx": [[0.2, "steps"], [2.4, "sting"]]},
+    {"id": 9, "scene": "newkid", "narration": "It was the new kid. The one who'd been following me for weeks.", "sfx": [[0.2, "sting"], [3.0, "whoosh"]]},
+    {"id": 10, "scene": "glitchface", "narration": "He had a floating welcome sign over his head, and his smile kept glitching.", "sfx": [[1.5, "glitch"], [3.5, "glitch"]]},
+    {"id": 11, "scene": "sadkid", "narration": "He said, please don't leave. Nobody ever finishes my tutorial.", "sfx": [[0.5, "piano"]]},
+    {"id": 12, "scene": "tutorial", "narration": "He wasn't a player. He was the tutorial guy, and he'd been waiting there forever.", "sfx": [[0.5, "chime"]]},
+    {"id": 13, "scene": "montage", "narration": "So I finished it. Walk, jump, climb, wave. He cheered at every step.", "sfx": [[1.8, "boing"], [3.6, "pop"], [5.0, "pop"], [6.4, "pop"]]},
+    {"id": 14, "scene": "unfreeze", "narration": "The second we finished, everything unfroze like nothing happened.", "sfx": [[0.2, "whoosh"], [0.5, "hum"]]},
+    {"id": 15, "scene": "badge", "narration": "Next morning the door was gone. But my profile had a new badge: best friend unlocked.", "sfx": [[4.6, "ding"]]}
+  ]
+}
