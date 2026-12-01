@@ -88,8 +88,9 @@ wr(os.path.join(B, "bed.wav"), bed)
 nar = os.path.join(B, "narration_lifted.wav")
 if not os.path.exists(nar): sys.exit("ERROR: narration_lifted.wav missing (run narrate.py first)")
 out = os.path.join(B, "mix.wav")
-flt = ("[1:a]asplit=2[n1][n2];[0:a][n1]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350[duck];"
-       f"[duck][n2]amix=inputs=2:normalize=0,apad,atrim=0:{dur:.3f},alimiter=limit=0.95[o]")
-subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(B, "bed.wav"), "-i", nar,
-                       "-filter_complex", flt, "-map", "[o]", out])
+flt = (f"[1:a]apad=whole_dur={dur:.3f},asplit=2[n1][n2];[0:a][n1]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350[duck];"
+       f"[duck][n2]amix=inputs=2:duration=first:normalize=0,atrim=0:{dur:.3f},alimiter=limit=0.95[o]")
+print("mixing...", flush=True)
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", os.path.join(B, "bed.wav"), "-i", nar,
+                "-filter_complex", flt, "-map", "[o]", "-t", f"{dur:.3f}", out], check=True, timeout=300, stdin=subprocess.DEVNULL)
 print("mix ok", out)

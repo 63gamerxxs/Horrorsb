@@ -64,6 +64,6 @@ json.dump({"duration": duration, "estimated": False, "beats": beats, "words": wo
 
 # Pitch-lifted COPY (tempo preserved). Master stays untouched.
 p = v.get("pitch_lift", 1.0)
-subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", master, "-af",
-    f"asetrate=44100*{p},aresample=44100,atempo={1/p:.6f}", os.path.join(OUT, "narration_lifted.wav")])
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-af",
+    f"asetrate=44100*{p},aresample=44100,atempo={1/p:.6f}", os.path.join(OUT, "narration_lifted.wav")], check=True, timeout=300, stdin=subprocess.DEVNULL)
 print(f"OK: {len(words)} words, narration ends {audio_end:.2f}s, video {duration:.2f}s, pitch x{p}")
