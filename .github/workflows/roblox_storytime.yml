@@ -1,6 +1,8 @@
 name: Roblox Storytime Video
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -38,3 +40,14 @@ jobs:
             roblox-storytime/build/narration_lifted.wav
             roblox-storytime/build/narration_script.txt
             roblox-storytime/build/timings.json
+      - name: Commit finished video to repo (so it can be fetched on a phone)
+        run: |
+          mkdir -p output
+          cp build/free_admin_pass.mp4 output/free_admin_pass.mp4
+          cp build/narration_script.txt build/timings.json output/
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -f output
+          git commit -m "Add rendered video from run ${{ github.run_id }}" || echo "nothing to commit"
+          git pull --rebase origin main
+          git push origin HEAD:main
